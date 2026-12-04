@@ -1,0 +1,7 @@
+.                                                                        [100%]
+1 passed in 0.48s
+PASS: 8 HTTP 201 responses; four original run IDs persisted as COMPLETED.
+PASS: all job input/output datasets match submitted RunEvents.
+PASS: all three dataset paths in graph.mmd match persisted Marquez job relationships.
+PASS: database/API healthchecks and web HTTP 200.
+LIMITATION: name-based graph query returns 404 for the lab URN namespace; compared job relationships through the API instead.

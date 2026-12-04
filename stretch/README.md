@@ -7,7 +7,7 @@ Các phần S1–S14 đã có phần triển khai trong khung của đề. Bản
 | S1 · GX | Checkpoint phát hiện hàng thiếu, sai miền và trùng khóa ghép. |
 | S2 · DCC | Ba ca đều được báo breaking và qua kiểm dữ liệu; core vẫn trả BLOCK, BLOCK, PASS theo phê duyệt. [Đối chiếu](../results/stretch/dcc_parity.json). |
 | S3 · OPA | Sáu policy test đạt; 20 input cho kết quả khớp PDP Python. [Log OPA](../results/checks/opa.txt). |
-| S4 · Marquez | Đã kiểm phần truyền HTTP và schema bằng stub cục bộ. Chưa kiểm với Marquez thật vì Docker chưa tích hợp với WSL; không có bằng chứng dịch vụ thật. |
+| S4 · Marquez | Chạy Marquez 0.51.1 thật, nhận đủ 8 mã HTTP 201; bốn run ID và quan hệ giữa các dataset khớp sự kiện full. [Job đã nhận](../results/stretch/marquez_jobs.json), [đối chiếu](../results/stretch/marquez_verification.json), [log S4](../results/checks/s4.txt). |
 | S5 · Nháp hợp đồng | Mock tìm đủ bốn sai lệch, dùng tối đa 50 mẫu đã lọc trường và có một lượt 0 USD. [Rà soát](../results/draft_review.json), [usage](../results/llm_usage.jsonl). |
 | S6–S10 | Kiểm tín hiệu quan sát, leakage, kế hoạch xóa, đơn vị đo và RACI. [Quan sát](../results/stretch/s6-s14-observations.json), [kế hoạch xóa](../results/stretch/erasure_plan.json). |
 | S11 · Airflow | Mô phỏng 10 event khi thành công, 8 khi task lỗi; schema và parent/root được kiểm. [Sự kiện](../results/stretch/airflow_events.jsonl). |
@@ -15,7 +15,9 @@ Các phần S1–S14 đã có phần triển khai trong khung của đề. Bản
 | S13 · Prometheus | Xuất và parse đúng text exposition. [Metric](../results/stretch/quality.prom); chưa chạy Pushgateway thật. |
 | S14 · Retention | Kiểm hạn lưu, legal hold và hạn phản hồi/thực hiện yêu cầu theo mô hình của đề. |
 
-Bộ test chính đạt 114 test; hai test dịch vụ ngoài không được chọn. S2 được chạy riêng và đạt; S4 chưa chạy với Docker. [Log tổng kiểm](../results/checks/test.txt), [log S2](../results/checks/s2.txt).
+Bộ test chính đạt 114 test; hai test dịch vụ ngoài không được chọn trong lượt đó. S2 và S4 được chạy riêng, mỗi phần đạt một test. [Log tổng kiểm](../results/checks/test.txt), [log S2](../results/checks/s2.txt), [log S4](../results/checks/s4.txt).
+
+Ở S4, giao diện web trả HTTP 200 nhưng truy vấn đồ thị theo tên chưa xử lý đúng namespace URN của lab và trả 404. Vì vậy, quan hệ được đối chiếu qua input/output của từng job đã lưu trong Marquez; cả ba đường dataset trong đồ thị full đều khớp.
 
 ## Chạy lại
 
