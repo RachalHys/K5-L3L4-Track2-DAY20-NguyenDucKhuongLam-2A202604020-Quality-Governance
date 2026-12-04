@@ -1,0 +1,27 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.4.2, pluggy-1.7.0 -- /home/rachal/projects/K5-L3L4-Track2-DAY20-NguyenDucKhuongLam-2A202604020-Quality-Governance/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/rachal/projects/K5-L3L4-Track2-DAY20-NguyenDucKhuongLam-2A202604020-Quality-Governance
+configfile: pyproject.toml
+plugins: timeout-2.4.0
+timeout: 60.0s
+timeout method: signal
+timeout func_only: False
+collecting ... collected 13 items
+
+tests/test_cp1_quality.py::test_clean_all_pass PASSED                    [  7%]
+tests/test_cp1_quality.py::test_diagnostic_bad_ids_and_denominators[Q01] PASSED [ 15%]
+tests/test_cp1_quality.py::test_diagnostic_bad_ids_and_denominators[Q02] PASSED [ 23%]
+tests/test_cp1_quality.py::test_diagnostic_bad_ids_and_denominators[Q03] PASSED [ 30%]
+tests/test_cp1_quality.py::test_diagnostic_bad_ids_and_denominators[Q04] PASSED [ 38%]
+tests/test_cp1_quality.py::test_diagnostic_bad_ids_and_denominators[Q05] PASSED [ 46%]
+tests/test_cp1_quality.py::test_diagnostic_bad_ids_and_denominators[Q06] PASSED [ 53%]
+tests/test_cp1_quality.py::test_q01_unmatched_reference_is_violation PASSED [ 61%]
+tests/test_cp1_quality.py::test_q04_string_amount_is_type_error PASSED   [ 69%]
+tests/test_cp1_quality.py::test_q06_boundary_300s_passes_301s_fails PASSED [ 76%]
+tests/test_cp1_quality.py::test_q06_rate_19_of_20_pass_18_of_20_warn PASSED [ 84%]
+tests/test_cp1_quality.py::test_no_data_actions_by_severity PASSED       [ 92%]
+tests/test_cp1_quality.py::test_batch_action_most_severe PASSED          [100%]
+
+============================== 13 passed in 0.50s ==============================
+ĐẠT CP1

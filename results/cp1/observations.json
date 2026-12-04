@@ -1,0 +1,137 @@
+{
+  "source_sha256": {
+    "starter/quality.py": "02b1fd2e6723ffcbe445709b16c9e5ad18c68838f7ece3ac58d5c870f4236c6c",
+    "starter/sql/quality.sql": "25478ab2654c7c7a5b978a51ca26b8711483cd0fefae40587463588a125c1e7a"
+  },
+  "fixtures": {
+    "clean": [
+      {
+        "rule_id": "Q01",
+        "eligible_count": 1,
+        "bad_ids": [],
+        "pass_rate": 1.0,
+        "outcome": "PASS",
+        "severity": "ERROR",
+        "action": "PASS"
+      },
+      {
+        "rule_id": "Q02",
+        "eligible_count": 1,
+        "bad_ids": [],
+        "pass_rate": 1.0,
+        "outcome": "PASS",
+        "severity": "ERROR",
+        "action": "PASS"
+      },
+      {
+        "rule_id": "Q03",
+        "eligible_count": 1,
+        "bad_ids": [],
+        "pass_rate": 1.0,
+        "outcome": "PASS",
+        "severity": "ERROR",
+        "action": "PASS"
+      },
+      {
+        "rule_id": "Q04",
+        "eligible_count": 1,
+        "bad_ids": [],
+        "pass_rate": 1.0,
+        "outcome": "PASS",
+        "severity": "ERROR",
+        "action": "PASS"
+      },
+      {
+        "rule_id": "Q05",
+        "eligible_count": 1,
+        "bad_ids": [],
+        "pass_rate": 1.0,
+        "outcome": "PASS",
+        "severity": "WARN",
+        "action": "PASS"
+      },
+      {
+        "rule_id": "Q06",
+        "eligible_count": 1,
+        "bad_ids": [],
+        "pass_rate": 1.0,
+        "outcome": "PASS",
+        "severity": "WARN",
+        "action": "PASS"
+      }
+    ],
+    "diagnostic": [
+      {
+        "rule_id": "Q01",
+        "eligible_count": 3,
+        "bad_ids": [
+          "q01-unmatched",
+          "q01-wrong"
+        ],
+        "pass_rate": 0.3333333333333333,
+        "outcome": "FAIL",
+        "severity": "ERROR",
+        "action": "HOLD"
+      },
+      {
+        "rule_id": "Q02",
+        "eligible_count": 3,
+        "bad_ids": [
+          "q02-cutoff",
+          "q02-drift"
+        ],
+        "pass_rate": 0.3333333333333333,
+        "outcome": "FAIL",
+        "severity": "ERROR",
+        "action": "HOLD"
+      },
+      {
+        "rule_id": "Q03",
+        "eligible_count": 3,
+        "bad_ids": [
+          "q03-blank",
+          "q03-null"
+        ],
+        "pass_rate": 0.3333333333333333,
+        "outcome": "FAIL",
+        "severity": "ERROR",
+        "action": "QUARANTINE"
+      },
+      {
+        "rule_id": "Q04",
+        "eligible_count": 4,
+        "bad_ids": [
+          "q04-negative",
+          "q04-status",
+          "q04-string"
+        ],
+        "pass_rate": 0.25,
+        "outcome": "FAIL",
+        "severity": "ERROR",
+        "action": "QUARANTINE"
+      },
+      {
+        "rule_id": "Q05",
+        "eligible_count": 2,
+        "bad_ids": [
+          "O-1042/42"
+        ],
+        "pass_rate": 0.5,
+        "outcome": "FAIL",
+        "severity": "WARN",
+        "action": "WARN"
+      },
+      {
+        "rule_id": "Q06",
+        "eligible_count": 20,
+        "bad_ids": [
+          "q06-late"
+        ],
+        "pass_rate": 0.95,
+        "outcome": "PASS",
+        "severity": "WARN",
+        "action": "PASS"
+      }
+    ]
+  }
+}
