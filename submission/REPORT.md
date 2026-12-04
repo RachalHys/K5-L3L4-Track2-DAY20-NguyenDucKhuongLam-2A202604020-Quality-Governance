@@ -6,7 +6,7 @@ Nguyễn Đức Khương Lam · MSSV 2A202604020
 
 Nguồn số liệu: [Chất lượng](../results/quality.json), [lô tích hợp](../results/integration.json), [đối soát Gold](../results/gate.json).
 
-Số đơn vị lỗi của Q01–Q06 lần lượt là 32/4.054, 8/2.000, 9/4.252, 27/4.252, 162/4.090 và 60/4.252; Q01 và Q05 đếm khóa nguồn, Q02 đếm đơn tại mốc chốt, ba phép đo còn lại đếm lần nhận. Q01–Q02 giữ lô ban đầu, Q03–Q04 cách ly hàng lỗi và Q05 cảnh báo; Q06 vẫn đạt ngưỡng 95% dù có thông báo riêng về sự kiện trễ. Nếu đổi Q05 và Q06 từ WARN sang HOLD, Q05 sẽ giữ lô có replay dù Silver đã xử lý trùng, còn Q06 chỉ giữ khi tỷ lệ đúng hạn dưới 95%. O-1042 có 240.000 đồng trong Silver nhưng bị cộng thành 480.000 đồng ở ứng viên Gold, nên con trỏ giữ bản trước. Đối soát theo từng ngày, vùng, tiền tệ và cùng mốc chốt giúp phát hiện cả sai lệch trái dấu giữa các nhóm. Sau khi cách ly lỗi chặn và đối soát lại, lô phục hồi được công bố, con trỏ chuyển đúng một lần.
+Số đơn vị lỗi của Q01–Q06 lần lượt là 32/4.054, 8/2.000, 9/4.252, 27/4.252, 162/4.090 và 60/4.252; Q01 và Q05 đếm khóa nguồn, Q02 đếm đơn tại mốc chốt, ba phép đo còn lại đếm lần nhận. Q01–Q02 giữ lô ban đầu, Q03–Q04 cách ly hàng lỗi và Q05 cảnh báo; Q06 vẫn đạt ngưỡng 95% dù có thông báo riêng về sự kiện trễ. Nếu đổi Q05 và Q06 từ WARN sang HOLD, Q05 sẽ giữ lô có replay dù Silver đã xử lý trùng, còn Q06 chỉ giữ khi tỷ lệ đúng hạn dưới 95%. Trong ca đối soát mẫu, O-1042 có 240.000 đồng trong Silver nhưng bị cộng thành 480.000 đồng ở ứng viên Gold, nên con trỏ giữ bản trước. Đối soát theo từng ngày, vùng, tiền tệ và cùng mốc chốt giúp phát hiện cả sai lệch trái dấu giữa các nhóm. Sau khi cách ly lỗi chặn và đối soát lại, lô phục hồi được công bố, con trỏ chuyển đúng một lần.
 
 ## R2 · Nguồn đối chứng
 
