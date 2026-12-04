@@ -5,6 +5,13 @@ và facet parent trỏ về DAG run (root cũng là DAG run). Nhờ đó Marquez
 Hằng số và hàm kiểm nằm ở stretch/ol_facets.py; runId dùng lib.clock.run_id(batch, job).
 """
 
+from datetime import timedelta
+
+from lib.clock import parse_utc, run_id
+from lib.runevent import dataset, to_wire
+from lib.types import DatasetRef, RunContext
+from stretch.ol_facets import JOB_TYPE_SCHEMA, NAMESPACE, PARENT_SCHEMA, PRODUCER
+
 
 def dag_run_events(dag_id: str, logical_date: str, tasks: list, failed_task: str | None = None) -> list:
     """Nhận dag_id, logical_date UTC dạng "...Z", danh sách task theo thứ tự chạy
@@ -23,7 +30,38 @@ def dag_run_events(dag_id: str, logical_date: str, tasks: list, failed_task: str
 
     Khi bị kẹt, xem docs/STRETCH.md mục S11 và tài liệu Airflow OpenLineage "Job hierarchy".
     """
-    raise NotImplementedError("TODO S11: dag_run_events")
+    batch = f"{dag_id}/{logical_date}"
+    start = parse_utc(logical_date)
+    dag_run = run_id(batch, dag_id)
+    events = []
+
+    def emit(name, event_type, job_type, inputs=(), outputs=()):
+        context = RunContext(run_id(batch, name), name, start + timedelta(seconds=len(events)))
+        sources = [dataset(DatasetRef(NAMESPACE, value)) for value in inputs]
+        targets = [dataset(DatasetRef(NAMESPACE, value)) for value in outputs] if event_type == "COMPLETE" else []
+        event = to_wire(context, event_type, sources, targets)
+        event["job"]["facets"]["jobType"] = {
+            "_producer": PRODUCER, "_schemaURL": JOB_TYPE_SCHEMA,
+            "processingType": "BATCH", "integration": "AIRFLOW", "jobType": job_type,
+        }
+        if job_type == "TASK":
+            parent = {"run": {"runId": dag_run}, "job": {"namespace": NAMESPACE, "name": dag_id}}
+            event["run"]["facets"]["parent"] = {
+                "_producer": PRODUCER, "_schemaURL": PARENT_SCHEMA, **parent, "root": parent,
+            }
+        events.append(event)
+
+    emit(dag_id, "START", "DAG")
+    failed = False
+    for task in tasks:
+        name = f"{dag_id}.{task['task_id']}"
+        emit(name, "START", "TASK", task["inputs"])
+        failed = task["task_id"] == failed_task
+        emit(name, "FAIL" if failed else "COMPLETE", "TASK", task["inputs"], task["outputs"])
+        if failed:
+            break
+    emit(dag_id, "FAIL" if failed else "COMPLETE", "DAG")
+    return events
 
 
 def derive_task_graph(events: list) -> list:
@@ -32,4 +70,18 @@ def derive_task_graph(events: list) -> list:
     của A là input của B và cả hai cùng DAG run. Trả [{"upstream", "downstream", "dataset"}]
     với upstream/downstream là tên job, sắp theo (upstream, downstream, dataset).
     """
-    raise NotImplementedError("TODO S11: derive_task_graph")
+    complete = [event for event in events if event["eventType"] == "COMPLETE"
+                and "parent" in event["run"].get("facets", {})]
+    edges = set()
+    for upstream in complete:
+        parent = upstream["run"]["facets"]["parent"]
+        outputs = {(row["namespace"], row["name"]) for row in upstream["outputs"]}
+        for downstream in complete:
+            other = downstream["run"]["facets"]["parent"]
+            if upstream["job"] == downstream["job"] or (parent["run"], parent["job"]) != (other["run"], other["job"]):
+                continue
+            inputs = {(row["namespace"], row["name"]) for row in downstream["inputs"]}
+            for _, name in outputs & inputs:
+                edges.add((upstream["job"]["name"], downstream["job"]["name"], name))
+    return [{"upstream": source, "downstream": target, "dataset": name}
+            for source, target, name in sorted(edges)]

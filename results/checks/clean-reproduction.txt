@@ -1,0 +1,62 @@
+........................................................................ [ 63%]
+..........................................                               [100%]
+=============================== warnings summary ===============================
+tests/stretch/test_s11_s14.py::test_s12_mlflow_round_trip
+  /home/rachal/projects/K5-L3L4-Track2-DAY20-NguyenDucKhuongLam-2A202604020-Quality-Governance/.venv/lib/python3.12/site-packages/mlflow/store/tracking/sqlalchemy_store.py:356: SADeprecationWarning: The ``noload`` loader strategy is deprecated and will be removed in a future release.  This option produces incorrect results by returning ``None`` for related items. (deprecated since: 2.1)
+    sqlalchemy.orm.configure_mappers()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+114 passed, 2 deselected, 1 warning in 9.12s
+ĐẠT cổng công bố
+R1.q01           pass  2/2  Các phép kiểm đạt
+R1.q02           pass  2/2  Các phép kiểm đạt
+R1.q03           pass  2/2  Các phép kiểm đạt
+R1.q04           pass  2/2  Các phép kiểm đạt
+R1.q05           pass  2/2  Các phép kiểm đạt
+R1.q06           pass  2/2  Các phép kiểm đạt
+R1.actions       pass  2/2  Các phép kiểm đạt
+R2.bronze        pass  4/4  Các phép kiểm đạt
+R2.replay        pass  3/3  Các phép kiểm đạt
+R2.conflict      pass  4/4  Các phép kiểm đạt
+R2.groups        pass  4/4  Các phép kiểm đạt
+R2.pointer       pass  2/2  Các phép kiểm đạt
+R2.publish       pass  1/1  Các phép kiểm đạt
+R2.integration   pass  2/2  Các phép kiểm đạt
+R3.classify      pass  7/7  Các phép kiểm đạt
+R3.minor         pass  2/2  Các phép kiểm đạt
+R3.approvals     pass  2/2  Các phép kiểm đạt
+R3.fixture       pass  2/2  Các phép kiểm đạt
+R3.junit         pass  3/3  Các phép kiểm đạt
+R3.workflow      pass  2/2  Các phép kiểm đạt
+R4.events        pass  3/3  Các phép kiểm đạt
+R4.run_id        pass  1/1  Các phép kiểm đạt
+R4.version       pass  1/1  Các phép kiểm đạt
+R4.hold          pass  1/1  Các phép kiểm đạt
+R4.paths         pass  3/3  Các phép kiểm đạt
+R4.coverage      pass  2/2  Các phép kiểm đạt
+R4.levels        pass  2/2  Các phép kiểm đạt
+R5.values        pass  2/2  Các phép kiểm đạt
+R5.spans         pass  3/3  Các phép kiểm đạt
+R5.labels        pass  1/1  Các phép kiểm đạt
+R5.pdp           pass  4/4  Các phép kiểm đạt
+R5.region        pass  2/2  Các phép kiểm đạt
+R5.mask          pass  2/2  Các phép kiểm đạt
+R5.pep           pass  1/1  Các phép kiểm đạt
+R5.audit         pass  2/2  Các phép kiểm đạt
+R6.reproduce     pass  3/3  Các phép kiểm đạt
+Điểm D 85/85
+SẴN SÀNG NỘP (không phải điểm chính thức)
+  ✓ FROZEN.sha256: 157 tệp khung còn nguyên
+  ✓ starter/*.py: không còn hàm TODO
+  ✓ .github/workflows/contracts.yml: đã thay bước TODO CP3
+  ✓ contracts/customers.odcs.yaml: không còn TODO CP5
+  ✓ results/: đủ các tệp kết quả bắt buộc
+  ✓ điểm D công khai: 85/85 (để tham khảo; điểm chính thức do giảng viên chấm)
+  ✓ submission/REPORT.md: đã điền đủ
+  ✓ submission/REFLECTION.md: đã điền đủ
+  ✓ không thấy .env hay chuỗi giống key trong repo
+  ! còn 24 thay đổi chưa commit trong starter/, contracts/, .github/, submission/ hoặc results/
+
+Sẵn sàng nộp.
+PASS: staged core outputs/public score and documented stretch artifacts reproduce byte-for-byte
+PASS: five report sections and local evidence links included in the clean snapshot

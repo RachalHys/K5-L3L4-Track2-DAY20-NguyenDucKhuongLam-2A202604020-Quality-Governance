@@ -1,0 +1,12 @@
+  ✓ FROZEN.sha256: 157 tệp khung còn nguyên
+  ✓ starter/*.py: không còn hàm TODO
+  ✓ .github/workflows/contracts.yml: đã thay bước TODO CP3
+  ✓ contracts/customers.odcs.yaml: không còn TODO CP5
+  ✓ results/: đủ các tệp kết quả bắt buộc
+  ✓ điểm D công khai: 85/85 (để tham khảo; điểm chính thức do giảng viên chấm)
+  ✓ submission/REPORT.md: đã điền đủ
+  ✓ submission/REFLECTION.md: đã điền đủ
+  ✓ không thấy .env hay chuỗi giống key trong repo
+  ! còn 15 thay đổi chưa commit trong starter/, contracts/, .github/, submission/ hoặc results/
+
+Sẵn sàng nộp.

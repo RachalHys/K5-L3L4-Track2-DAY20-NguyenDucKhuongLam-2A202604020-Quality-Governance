@@ -1,0 +1,9 @@
+........................................................................ [ 63%]
+..........................................                               [100%]
+=============================== warnings summary ===============================
+tests/stretch/test_s11_s14.py::test_s12_mlflow_round_trip
+  /home/rachal/projects/K5-L3L4-Track2-DAY20-NguyenDucKhuongLam-2A202604020-Quality-Governance/.venv/lib/python3.12/site-packages/mlflow/store/tracking/sqlalchemy_store.py:356: SADeprecationWarning: The ``noload`` loader strategy is deprecated and will be removed in a future release.  This option produces incorrect results by returning ``None`` for related items. (deprecated since: 2.1)
+    sqlalchemy.orm.configure_mappers()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+114 passed, 2 deselected, 1 warning in 9.70s
